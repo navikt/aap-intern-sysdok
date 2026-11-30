@@ -30,7 +30,7 @@ Saksbehandler i Nay får oppgaven «Avklar vedtakslengde» i revurderingen når:
 
 - personen går fra en unntaksrettighet til bistandsbehov, fordi bistandsbehovet ellers ikke ville flyttet sluttdatoen
 - det er under 28 dager igjen av vedtaket, og retten varer lenger enn vedtaket
-- revurderingen er opprettet med årsaken `VEDTAKSLENGDE_MANUELT`
+- revurderingen har vurderingsbehovet `VEDTAKSLENGDE_MANUELT`, også når behovet er lagt til i en revurdering som allerede var åpen
 
 ## Forlengelse
 
@@ -62,14 +62,14 @@ Grunnen til at bistandsbehovet stopper, er avslagsårsaken på den første dagen
 
 ### Automatisk forlengelse
 
-Eksempel: Vedtaket slutter 4. januar 2027, og personen har fortsatt bistandsbehov. 8. desember 2026 er første dag med under 28 dager igjen. Da forlenger Kelvin vedtaket til 4. januar 2028.
+Eksempel: Vedtaket slutter 4. januar 2027, og personen har fortsatt bistandsbehov. Den daglige jobben plukker opp saken 9. desember 2026 og forlenger vedtaket til 4. januar 2028.
 
-Forlengelsen er en egen behandling med vurderingsbehovet `UTVID_VEDTAKSLENGDE`, og ingen saksbehandler er involvert. Den er en fasttrack-behandling, som meldekort og G-regulering. Kelvin kjører den atomært, det vil si helt ferdig i én operasjon, og fatter vedtaket og sender brev med en gang.
+Forlengelsen er en egen behandling med vurderingsbehovet `UTVID_VEDTAKSLENGDE`, og ingen saksbehandler er involvert. Den er en fasttrack-behandling, som meldekort og G-regulering. Kelvin kjører den atomært fram til vedtaket er fattet, uten å vente på andre behandlinger. Iverksetting og brev skjer etterpå i en egen jobb med lav prioritet.
 
 Har saken en åpen revurdering, venter ikke forlengelsen på den:
 
 1. Kelvin oppretter forlengelsen ut fra det siste vedtaket og legger den foran den åpne revurderingen. Den åpne revurderingen bygger nå på forlengelsen.
-2. Forlengelsen kjøres ferdig og blir vedtatt.
+2. Forlengelsen kjøres til vedtaket er fattet. Trinn 3 starter da, uten å vente på iverksetting og brev.
 3. Kelvin fletter den nye sluttdatoen inn i den åpne revurderingen (`VedtakslengdeInformasjonskrav`). Har revurderingen kommet forbi `FASTSETT_VEDTAKSLENGDE`, blir den ført tilbake dit og kjører videre med den nye sluttdatoen.
 
 ### Manuell forlengelse
