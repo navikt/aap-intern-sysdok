@@ -1,6 +1,43 @@
 # Håndtere søkere under 18 år
 
-Se [Mural](https://app.mural.co/t/navdesign3580/m/navdesign3580/1786084434143/a6a42df894c66558e8688be6f0de1635d7f46b59). Noe på [Confluence her](https://confluence.adeo.no/spaces/PAAP/pages/772223163/%C2%A7+11-4+Alder+%E2%80%93+bruker+over+67+eller+under+18).
+Postmottak-implementasjon av søkere under 18 år.
+
+Før vi oppretter sak i Kelvin, må det finnes samtykke fra foresatte. Vi stopper derfor opp søknader fra barn (definert her som person under 18 år).
+
+Antakelser:
+
+ - Det er sperret for digitale søknader for barn. Dette er begrunnet i at vi gjør registeroppslag uten samtykke. Dette er en antakelse i koden i postmottak. *Digitale søknader fra barn vil gå rett til Kelvin*.
+
+Relevante lenker:
+
+ - [Beslutningslogg på Confluence](https://confluence.adeo.no/spaces/PAAP/pages/566081367/Avklaringer+og+beslutninger) (231 og 232)
+ - [Mural-skisser](https://app.mural.co/t/navdesign3580/m/navdesign3580/1786084434143/a6a42df894c66558e8688be6f0de1635d7f46b59)
+ - Noe forretningsanalyse på [Confluence her](https://confluence.adeo.no/spaces/PAAP/pages/772223163/%C2%A7+11-4+Alder+%E2%80%93+bruker+over+67+eller+under+18).
+
+
+## Oppsummert oppførsel
+
+Om en papirsøknad (brevkode `NAV 11-13.05`) kommer på et barn (som ikke har Kelvin-sak fra før) og saksbehandler velger tema AAP i Avklar Tema-steget, vil journalføringsflyten automatisk journalføre på generell sak. Deretter vil det opprettes en "Under 18"-behandling, som er en egen behandlingstype.
+
+Dette er en behandling som holdes åpen inntil saksbehandler har svart at det foreligger samtykke fra begge foreldre (de gjør resten av arbeidet utenfor Kelvin: kontakte foresatte, og laste opp samtykke). Om barnet er under 17 år og 9 måneder, så vil behandlingen foreslå at saken henlegges. Det betyr i dette tilfellet at behandlingen avsluttes uten å opprette Kelvin-sak.
+
+Alle nye papirsøknader på samme person vil bli journalført på generell sak inntil under 18-behandlingen fullføres. Når behandlingen er ferdig, knyttes de til Kelvin-saken og det opprettes digitaliseringsbehandlinger.
+
+Nye journalposter på samme person vil ta behandlingen av vent.
+
+```mermaid
+---
+title: Under18-flyt
+---
+flowchart LR
+    start((Start)) --> 
+    AvklarUnder18Steg -->
+AvklarUnder18SamtykkeSteg -->
+OpprettUnder18SakSteg -->
+OpprettUnder18DokumentbehandlingerSteg -->
+avslutt(((Avslutt)))
+
+```
 
 ## Sekvensdiagram
 

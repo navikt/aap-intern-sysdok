@@ -1,9 +1,16 @@
-# Målarkitektur ( slett denne senere)
+# Målarkitektur
 
 
-## Scenarioer 
+## Scenarioer
 
-TODO: Beskriv scenarioer som appen skal ha anvsvar for
+
+### Bestilling
+
+
+
+### Påminnelse
+
+
 
 Fyll inn hvilke kall som trengs
 
