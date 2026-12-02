@@ -71,6 +71,8 @@ avslutt(((Avslutt)))
 
 ```
 
+Se også [Under18-behandlinger](./under18.md).
+
 ### Integrasjoner
 
 ```mermaid

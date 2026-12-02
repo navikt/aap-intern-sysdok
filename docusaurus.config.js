@@ -40,6 +40,7 @@ export default {
       }),
     ],
     "./src/plugins/tailwind-config.js",
+    "./src/plugins/mermaid-d3.js",
   ],
 
   presets: [
