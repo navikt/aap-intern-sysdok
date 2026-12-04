@@ -24,7 +24,7 @@ Eksempler med start 5. januar 2026:
 
 ## Revurdering
 
-I en revurdering kan bare en unntaksrettighet flytte sluttdatoen. Varer unntaket lenger enn den vedtatte sluttdatoen, blir slutten på unntaket ny sluttdato. Bistandsbehov flytter aldri sluttdatoen i en revurdering. Det skjer bare ved [forlengelse](#forlengelse).
+I en revurdering kan bare en unntaksrettighet flytte sluttdatoen automatisk. Varer unntaket lenger enn den vedtatte sluttdatoen, blir slutten på unntaket ny sluttdato. Bistandsbehov flytter aldri sluttdatoen i en revurdering. Det skjer bare ved [forlengelse](#forlengelse).
 
 Saksbehandler i Nay får oppgaven «Avklar vedtakslengde» i revurderingen når:
 
