@@ -29,16 +29,16 @@ I en revurdering kan bare en unntaksrettighet flytte sluttdatoen. Varer unntaket
 Saksbehandler i Nay får oppgaven «Avklar vedtakslengde» i revurderingen når:
 
 - personen går fra en unntaksrettighet til bistandsbehov, fordi bistandsbehovet ellers ikke ville flyttet sluttdatoen
-- det er under 28 dager igjen av vedtaket, og retten varer lenger enn vedtaket
+- det er 28 dager eller færre igjen av vedtaket, og retten varer lenger enn vedtaket
 - revurderingen har vurderingsbehovet `VEDTAKSLENGDE_MANUELT`, også når behovet er lagt til i en revurdering som allerede var åpen
 
 ## Forlengelse
 
-Hver dag finner Kelvin vedtak som har under 28 dager igjen. For hver sak ser Kelvin på bistandsbehovet etter sluttdatoen og velger automatisk forlengelse, manuell forlengelse eller ingen forlengelse:
+Hver dag finner Kelvin vedtak som har 28 dager eller færre igjen. Den daglige jobben, jobben per sak og oppgaven til saksbehandler i revurdering bruker samme grense: sluttdatoen er senest 28 dager fram i tid. For hver sak ser Kelvin på bistandsbehovet etter sluttdatoen og velger automatisk forlengelse, manuell forlengelse eller ingen forlengelse:
 
 ```mermaid
 flowchart TD
-    A[Under 28 dager igjen av vedtaket] --> B{Bistandsbehov etter sluttdatoen?}
+    A[28 dager eller færre igjen av vedtaket] --> B{Bistandsbehov etter sluttdatoen?}
     B -- Nei --> X[Ingen forlengelse]
     B -- "Ja, men med opphold eller senere start" --> M[Manuell forlengelse]
     B -- "Ja, sammenhengende" --> C{Varer det mer enn ett år til?}
@@ -62,7 +62,7 @@ Grunnen til at bistandsbehovet stopper, er avslagsårsaken på den første dagen
 
 ### Automatisk forlengelse
 
-Eksempel: Vedtaket slutter 4. januar 2027, og personen har fortsatt bistandsbehov. Den daglige jobben plukker opp saken 9. desember 2026 og forlenger vedtaket til 4. januar 2028.
+Eksempel: Vedtaket slutter 28. desember 2026, og personen har fortsatt bistandsbehov. Den daglige jobben plukker opp saken 30. november 2026, 28 dager før sluttdatoen, og forlenger vedtaket til 28. desember 2027.
 
 Forlengelsen er en egen behandling med vurderingsbehovet `UTVID_VEDTAKSLENGDE`, og ingen saksbehandler er involvert. Den er en fasttrack-behandling, som meldekort og G-regulering. Kelvin kjører den atomært fram til vedtaket er fattet, uten å vente på andre behandlinger. Iverksetting og brev skjer etterpå i en egen jobb med lav prioritet.
 
@@ -82,7 +82,7 @@ To jobber i Motor står for forlengelsen:
 
 | Jobb (type) | Når den kjører | Hva den gjør |
 |---|---|---|
-| `OpprettJobbUtvidVedtakslengdeJobbUtfører` (`batch.OpprettJobbUtvidVedtakslengde`) | Hver dag kl. 05.00 | Finner vedtak med under 28 dager igjen og lager én jobb per sak som skal forlenges |
+| `OpprettJobbUtvidVedtakslengdeJobbUtfører` (`batch.OpprettJobbUtvidVedtakslengde`) | Hver dag kl. 05.00 | Finner vedtak med 28 dager eller færre igjen og lager én jobb per sak som skal forlenges |
 | `OpprettBehandlingUtvidVedtakslengdeJobbUtfører` (`batch.UtvidVedtakslengdeJobbUtfører`) | Når Motor plukker den opp, rett etter den daglige jobben (lav prioritet) | Vurderer saken på nytt og oppretter behandlingen |
 
 Den daglige jobben tar bare med saker der rettighetsperioden ikke har noen sluttdato. Den hopper over saker som allerede har en åpen forlengelse, eller en forlengelsesjobb som venter.
