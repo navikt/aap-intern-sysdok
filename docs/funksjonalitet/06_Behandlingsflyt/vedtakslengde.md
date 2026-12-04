@@ -6,7 +6,7 @@ Siden beskriver koden i [aap-behandlingsflyt](https://github.com/navikt/aap-beha
 
 ## Tre regler som alltid gjelder
 
-1. **Ett år er 261 hverdager**, startdatoen medregnet. Det tredje året er 262 hverdager. Helligdager teller som hverdager. Starter vedtaket mandag 5. januar 2026, slutter første år 4. januar 2027 og andre år 4. januar 2028.
+1. **Ett år er 261 hverdager**, startdatoen medregnet. Det tredje året er 262 hverdager. Helligdager teller som hverdager. Starter vedtaket mandag 29. desember 2025, slutter første år 28. desember 2026 og andre år 28. desember 2027.
 2. **Bistandsbehov (§ 11-6) gir høyst ett år om gangen. Unntaksrettighetene gir sluttdato når unntaket slutter.** Unntaksrettighetene er sykepengeerstatning (§ 11-13), student (§ 11-14), overgang til arbeid (§ 11-17) og overgang til uføretrygd (§ 11-18).
 3. **Sluttdatoen blir aldri tidligere** enn en sluttdato som allerede er vedtatt, fordi perioder kan være utbetalt.
 
@@ -17,10 +17,10 @@ Kelvin regner ut sluttdatoen selv i steget `FASTSETT_VEDTAKSLENGDE`. Sluttdatoen
 - slutten på bistandsbehovet, men høyst ett år fra virkningstidspunktet
 - slutten på siste unntaksrettighet
 
-Eksempler med start 5. januar 2026:
+Eksempler med start 29. desember 2025:
 
-- Personen har bistandsbehov hele tiden. Sluttdatoen blir 4. januar 2027.
-- Personen har bistandsbehov i åtte måneder og deretter overgang til arbeid i seks måneder. Sluttdatoen blir 4. mars 2027, da overgangen til arbeid slutter.
+- Personen har bistandsbehov hele tiden. Sluttdatoen blir 28. desember 2026.
+- Personen har bistandsbehov i åtte måneder og deretter overgang til arbeid fra 31. august 2026 til 28. februar 2027. Sluttdatoen blir 28. februar 2027, da overgangen til arbeid slutter.
 
 ## Revurdering
 
