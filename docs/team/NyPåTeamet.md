@@ -87,6 +87,8 @@ Om du ikke har det allerede, sett opp [SSH-nøkler](https://github.com/settings/
 
 Vi har mange repositories. Disse finnes [her](https://github.com/search?q=topic%3Anavikt-aap+org%3Anavikt+archived%3Afalse&type=repositories) (forutsetter at vi husker å tagge repoet med `navikt-aap`)
 
+Eller enda enklere, sjekk ut `aap-workspace` (https://github.com/navikt/aap-workspace). Og kjør `./init.sh`. Dette sjekker ut alle repositories som er definert i `aap-repos.txt`.
+
 Hovedapplikasjonene våre er beskrevet på denne siden.
 
 ### Nyttige lenker
