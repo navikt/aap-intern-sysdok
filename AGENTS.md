@@ -68,6 +68,9 @@ Dokumentasjonen i kilderepoene og i `docs/` kan være utdatert. Koden er fasit. 
 
 ## Regler
 
+- Hold deg til omfanget brukeren ba om. «Rett bare faktafeil» betyr å endre minst mulig tekst for å rette hver verifiserte feil, ikke å gjøre språkvask, omstrukturere eller fylle ut dokumentet.
+- Behold brukerens formuleringer, avsnitt, antakelser, lenker og diagrammer med mindre akkurat det innholdet må endres for å rette en faktafeil eller brukeren uttrykkelig ber om det. Skill dokumenterte antakelser fra påstander om faktisk oppførsel; ikke fjern en antakelse bare fordi den ikke kan bekreftes i koden.
+- Les diffen før du avslutter. Fjern egne endringer som ikke kan knyttes direkte til bestillingen. Nevn eventuelle andre forbedringer i svaret i stedet for å gjøre dem uten avklaring.
 - Legg aldri hemmeligheter, ekte personopplysninger eller fødselsnumre i dokumentasjonen eller flytdetaljene.
 - Flytdetaljene skal forklare logikken og hvordan appene henger sammen: hvilken klasse som kaller hvilket endepunkt, hvilken rute og tjeneste som tar imot, hvilke spørringer som kjører og hva som returneres. Ikke ta med infrastruktur som cluster, sone, ingress-URL-er, token-oppsett, timeouts eller retry-innstillinger.
 - Siden er statisk. Komponenter som trenger nettleseren (som React Flow) må pakkes i `BrowserOnly`.

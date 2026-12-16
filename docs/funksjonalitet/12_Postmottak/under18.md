@@ -6,7 +6,7 @@ Før vi oppretter sak i Kelvin, må det finnes samtykke fra foresatte. Vi stoppe
 
 Antakelser:
 
- - Det er sperret for digitale søknader for barn. Dette er begrunnet i at vi gjør registeroppslag uten samtykke. Dette er en antakelse i koden i postmottak. *Digitale søknader fra barn vil gå rett til Kelvin*.
+ - Det er sperret for digitale søknader for barn. Dette er begrunnet i at vi gjør registeroppslag uten samtykke. Dette er en antakelse i koden i postmottak. *Digitale søknader fra barn som rutes til Kelvin, går ikke gjennom Under 18-flyten*.
 
 Relevante lenker:
 
@@ -17,13 +17,15 @@ Relevante lenker:
 
 ## Oppsummert oppførsel
 
-Om en papirsøknad (brevkode `NAV 11-13.05`) kommer på et barn (som ikke har Kelvin-sak fra før) og saksbehandler velger tema AAP i Avklar Tema-steget, vil journalføringsflyten automatisk journalføre på generell sak. Deretter vil det opprettes en "Under 18"-behandling, som er en egen behandlingstype.
+Når Under 18-funksjonen er slått på og saksbehandler bekrefter tema AAP for en papirsøknad (brevkode `NAV 11-13.05`) fra et barn uten Kelvin-sak, journalføres søknaden automatisk på generell sak. Deretter opprettes en Under 18-behandling hvis det ikke allerede finnes en åpen behandling.
 
 Dette er en behandling som holdes åpen inntil saksbehandler har svart at det foreligger samtykke fra begge foreldre (de gjør resten av arbeidet utenfor Kelvin: kontakte foresatte, og laste opp samtykke). Om barnet er under 17 år og 9 måneder, så vil behandlingen foreslå at saken henlegges. Det betyr i dette tilfellet at behandlingen avsluttes uten å opprette Kelvin-sak.
 
-Alle nye papirsøknader på samme person vil bli journalført på generell sak inntil under 18-behandlingen fullføres. Når behandlingen er ferdig, knyttes de til Kelvin-saken og det opprettes digitaliseringsbehandlinger.
+Postmottak bruker fødselsdatoen fra PDL til å avgjøre hvilken avklaring saksbehandler skal gjøre. Ved manglende samtykke settes behandlingen på vent med frist på 18-årsdagen. Hvis søkeren fyller 18 år mens behandlingen er åpen, avklarer saksbehandler om søkeren vil fortsette. Svarer søkeren ja, går søknadene videre uten samtykke.
 
-Nye journalposter på samme person vil ta behandlingen av vent.
+Nye papirsøknader på samme person journalføres på generell sak og legges til den åpne Under 18-behandlingen så lenge søkeren ikke har en Kelvin-sak. Hvis søknadene går videre, knyttes de til samme Kelvin-sak og får hver sin digitaliseringsbehandling.
+
+En ny AAP-journalpost som registreres på søkeren etter at behandlingen ble satt på samtykkevent, kan ta den av vent. Det gjelder også journalposter uten søknadsbrevkode, men de legges ikke til som søknader.
 
 ```mermaid
 ---
@@ -41,6 +43,8 @@ avslutt(((Avslutt)))
 
 ## Sekvensdiagram
 
+Diagrammet viser behandling før søkeren fyller 18 år.
+
 ```mermaid
 sequenceDiagram
     actor Barn as Bruker (barn)
@@ -52,17 +56,13 @@ sequenceDiagram
     Barn->>Postmottak: Søker på papir (kommer inn via scanning)
     activate Postmottak
     Postmottak->>Postmottak: Saksbehandler plukker oppgaven,<br />viser info om at bruker er under 18 år
-    Postmottak->>Postmottak: Journalfører søknaden på "generelt"
+    Postmottak->>Postmottak: Journalfører søknaden på generell sak
 
-    alt Over 17 år og 9 md.
+    break Under 17 år og 9 md.
+        Note over Postmottak: Saksbehandler bekrefter henleggelse
+    end
+    opt Fra 17 år og 9 md.
         Postmottak->>Gosys: Utfører arbeid i Gosys (printe forside, etc)
-    else Under 17 år og 9 md.
-        Postmottak->>Barn: Går i dialog med bruker om å "henlegge"
-        alt Bruker svarer ja
-            Note over Postmottak: Henlegger - saken stopper her
-        else Bruker svarer nei
-            Postmottak->>Gosys: Oppretter Gosys-oppgave??
-        end
     end
     deactivate Postmottak
 
@@ -78,11 +78,11 @@ sequenceDiagram
     Postmottak->>Postmottak: Plukker oppgaven og ber saksbehandler sjekke samtykke
 
     alt Ikke godkjent
-        Postmottak->>Gosys: Utfører arbeid i Gosys på nytt
+        Note over Postmottak: Setter behandlingen på samtykkevent
     else Godkjent
-        Postmottak->>Postmottak: Journalfører og oppretter ny sak i Kelvin
-        Postmottak->>Postmottak: Digitaliserer søknaden
-        Postmottak->>Kelvin: Overleverer søknad
+        Postmottak->>Kelvin: Finner eller oppretter sak
+        Postmottak->>Postmottak: Knytter søknadene til saken og oppretter digitaliseringsbehandlinger
+        Postmottak->>Kelvin: Overleverer hver søknad etter digitalisering
     end
     deactivate Postmottak
 
