@@ -28,6 +28,15 @@ leserettigheter.
          ```env
          export NODE_AUTH_TOKEN=$(security find-generic-password -w -a "$USER" -s "NODE_AUTH_TOKEN")
          ```
+   - **Med Keychain på Linux (anbefalt)**:
+       - Kjør kommando (lim inn token fra github på forespørsel)
+         ```shell
+         pass insert api/github_token
+         ```
+       - Legg inn følgende i `~/.bashrc` eller `~/.zshrc`:
+         ```env
+         export NODE_AUTH_TOKEN=$(pass show api/github_token)
+         ```      
    - **Uten Keychain**:\
      Legg inn følgende i `~/.bashrc` eller `~/.zshrc`:
      ```env
